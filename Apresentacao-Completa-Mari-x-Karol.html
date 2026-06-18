@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keepads · Mari Menezes × Karol Babadeira · Engenharia Reversa de Conteúdo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#00CA9E; --green-d:#00a884; --green-soft:#e6faf5;
+  --ink:#0D0D0D; --ink2:#13201c; --txt:#1c2b26; --mute:#6b7280; --line:#e8ebef;
+  --bg:#ffffff; --panel:#ffffff; --panel2:#f7f9fb; --red:#ef5b4c; --red-soft:#fdeae7;
+  --gold:#b8860b; --gold-soft:#fff4d6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--txt);font-family:'Poppins',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.num{font-variant-numeric:tabular-nums}
+/* PÁGINAS (uma seção por vez) */
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section.page{border-bottom:none}
+
+/* TOP NAV */
+.topnav{position:sticky;top:0;z-index:200;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08)}
+.topnav-in{max-width:1180px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:14px}
+.tn-logo{font-size:15px;font-weight:800;color:#fff;letter-spacing:-.4px;white-space:nowrap;flex-shrink:0}
+.tn-logo b{color:var(--green)}
+.tn-logo .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:1px}
+.tn-links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;flex:1}
+.tn-links::-webkit-scrollbar{display:none}
+.tn-links a{font-size:12.5px;font-weight:700;color:#c7d2cd;text-decoration:none;padding:8px 14px;border-radius:9px;border:1.5px solid transparent;transition:.16s;white-space:nowrap}
+.tn-links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.tn-links a.active{color:var(--green);border-color:var(--green);background:rgba(0,202,158,.08)}
+@media(max-width:680px){.tn-logo{display:none}}
+
+/* HERO */
+.hero{background:radial-gradient(900px 460px at 82% -8%,rgba(0,202,158,.20),transparent 62%),linear-gradient(165deg,#0b0b0b 0%,#13241f 100%);color:#fff;padding:40px 0 60px;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:46px}
+.logo{font-size:21px;font-weight:800;letter-spacing:-.5px;color:#fff}
+.logo b{color:var(--green)}
+.logo .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:1px}
+.brand .tagline{font-size:10px;color:#8fa39c;letter-spacing:2.5px;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.18);padding-left:13px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);border:1px solid rgba(0,202,158,.4);padding:6px 13px;border-radius:30px;background:rgba(0,202,158,.07)}
+.hero .kick{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8fa39c;font-weight:700;margin-bottom:10px}
+.hero h1{font-size:clamp(32px,6vw,64px);line-height:1;font-weight:900;letter-spacing:-2px;color:#fff}
+.hero h1 .x{color:var(--green)}
+.hero .sub{font-size:clamp(14px,1.8vw,17px);color:#bcd4cc;margin-top:18px;max-width:680px;line-height:1.55}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;max-width:880px}
+.ficha .fi{border-left:2px solid rgba(0,202,158,.5);padding-left:14px}
+.ficha .fi .k{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--green);font-weight:800;margin-bottom:7px}
+.ficha .fi .v{font-size:12.5px;color:#cfe2db;line-height:1.5}
+@media(max-width:680px){.ficha{grid-template-columns:1fr;gap:12px}}
+/* FAIXA BRANCA: COMO CONDUZIMOS A ANÁLISE */
+.metodo-band{background:var(--bg);padding:46px 0 54px;border-bottom:1px solid var(--line);border-radius:30px 30px 0 0;margin-top:-34px;position:relative;z-index:3;box-shadow:0 -14px 44px rgba(0,0,0,.22)}
+.metodo-band::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:46px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--green-d))}
+.metodo{display:flex;flex-direction:column;gap:14px}
+.mcard{display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start;background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:24px 28px}
+.mcard .mside{display:flex;flex-direction:column;gap:9px}
+.mcard .mn{font-size:30px;font-weight:900;color:var(--green-d);letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1}
+.mcard .mk{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ink);font-weight:800;line-height:1.3}
+.mcard .mv{font-size:14px;color:#4b5563;line-height:1.65}
+.mcard .mv b{color:var(--ink)}
+@media(max-width:680px){.mcard{grid-template-columns:1fr;gap:12px}}
+
+/* KPI STRIP */
+.kpis{background:var(--ink);padding:0 0 40px}
+.kpi-grid{max-width:1080px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;transform:translateY(-30px)}
+.kpi{background:#101a16;padding:22px 20px}
+.kpi .lbl{font-size:10px;color:#8fa39c;text-transform:uppercase;letter-spacing:1.3px;font-weight:600;margin-bottom:10px}
+.kpi .v{font-size:clamp(22px,3vw,32px);font-weight:900;color:var(--green);letter-spacing:-1px;line-height:1}
+.kpi .m{font-size:11px;color:#9fb0aa;margin-top:8px;font-weight:500}
+
+/* SECTIONS */
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--green-d);text-transform:uppercase;font-weight:700;margin-bottom:13px}
+.eyebrow.dark{color:var(--green)}
+h2.sec{font-size:clamp(23px,3.4vw,34px);font-weight:800;letter-spacing:-1px;color:var(--ink);line-height:1.08;margin-bottom:12px}
+.sec-sub{font-size:15.5px;color:var(--mute);max-width:780px;margin-bottom:32px;line-height:1.6}
+.sec-sub b{color:var(--txt)}
+p.body{font-size:15px;color:#374151;margin-bottom:14px;max-width:820px;line-height:1.7}
+p.body b{color:var(--ink)}
+h3.blk{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--ink);font-weight:800;margin:30px 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+/* CARDS */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;color:var(--ink);margin-bottom:10px;font-weight:700}
+.card.dark{background:var(--ink);color:#dfe6e3;border-color:var(--ink)}
+.card.dark h3{color:var(--green)}
+.card.dark p,.card.dark li{color:#d7ddda}
+.card.dark b{color:var(--green)}
+.card p{font-size:14px;color:#4b5563;line-height:1.65;margin-bottom:10px}
+.card p b{color:var(--ink)}
+.card .ico{width:42px;height:42px;border-radius:12px;background:var(--green-soft);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:13px}
+.card .micro{font-size:12px;color:#143a31;background:var(--green-soft);border-radius:9px;padding:10px 12px;margin-top:13px;line-height:1.5}
+.card .micro .mt{display:block;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-d);font-weight:800;margin-bottom:4px}
+.card .exf{font-size:12px;color:#4b5563;border-left:2px solid var(--line);padding-left:11px;margin-top:12px;line-height:1.5}
+.card .exf .mt{display:block;font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mute);font-weight:800;margin-bottom:4px}
+.card .exf b{color:var(--ink)}
+/* PILARES DO DIAGNÓSTICO (linhas largas) */
+.diag{display:flex;flex-direction:column;gap:16px}
+.drow{display:grid;grid-template-columns:255px 1fr;gap:40px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 36px;transition:.18s;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.drow:hover{border-color:var(--green);box-shadow:0 14px 36px rgba(0,202,158,.09)}
+.dhead .ico2{width:56px;height:56px;border-radius:16px;background:linear-gradient(150deg,#eafcf6,#cdf3e9);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:18px;box-shadow:0 6px 16px rgba(0,202,158,.14)}
+.dhead .dnum{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--green-d);font-weight:800;margin-bottom:8px}
+.dhead h3{font-size:21px;font-weight:800;letter-spacing:-.4px;color:var(--ink);line-height:1.15}
+.dbody p{font-size:14.5px;color:#374151;line-height:1.68;margin-bottom:15px;max-width:none}
+.dbody p b{color:var(--ink)}
+.dbody .micro2{font-size:13px;color:#143a31;background:var(--green-soft);border:1px solid #c8f0e5;border-radius:12px;padding:14px 16px;margin-bottom:12px;line-height:1.6}
+.dbody .micro2 .mt{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green-d);font-weight:800;margin-bottom:7px}
+.dbody .micro2 .mt::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,202,158,.2)}
+.dbody .micro2 b{color:var(--green-d)}
+.dbody .exf2{font-size:13px;color:#4b5563;border-left:3px solid var(--green);background:var(--panel2);border-radius:0 12px 12px 0;padding:14px 16px;line-height:1.6}
+.dbody .exf2 .mt{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);font-weight:800;margin-bottom:6px}
+.dbody .exf2 b{color:var(--ink)}
+@media(max-width:760px){.drow{grid-template-columns:1fr;gap:20px;padding:24px}}
+
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:24px;margin-bottom:10px;font-size:14px;color:#374151;line-height:1.55}
+ul.clean li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+ul.clean li b{color:var(--ink)}
+ul.x li::before{background:var(--red)}
+ul.check li::before{content:"✓";background:none;color:var(--green-d);font-weight:900;top:0;left:1px;font-size:13px}
+
+.cross{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:24px;border-top:4px solid var(--green)}
+.cross.err{border-top-color:var(--red)}
+.cross .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.1px;color:var(--green-d);margin-bottom:9px}
+.cross.err .tag{color:var(--red)}
+.cross h4{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:10px;letter-spacing:-.3px}
+.cross p{font-size:13.5px;color:#4b5563;line-height:1.6}
+.cross p b{color:var(--ink)}
+
+.callout{background:var(--ink);border-radius:16px;padding:26px 28px;color:#e8ebef;border-left:4px solid var(--green);margin-top:24px}
+.callout .lbl{font-size:11px;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:1.6px;margin-bottom:9px}
+.callout p{font-size:15px;line-height:1.65;color:#dfe6e3}
+.callout b{color:var(--green)}
+
+.insight{background:var(--green-soft);border:1px solid var(--green);border-radius:16px;padding:24px 26px;margin-top:24px}
+.insight .lbl{font-size:11px;letter-spacing:2px;color:var(--green-d);text-transform:uppercase;font-weight:700;margin-bottom:9px}
+.insight p{font-size:14.5px;line-height:1.7;color:#143a31}
+.insight b{color:var(--green-d)}
+
+/* TABLE */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:6px}
+table.cmp{width:100%;border-collapse:collapse;min-width:660px;font-size:13.5px}
+table.cmp th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;padding:14px 16px;border-bottom:2px solid var(--ink);color:var(--ink);font-weight:700}
+table.cmp th.mari{color:var(--green-d)}
+table.cmp th.karol{color:var(--gold)}
+table.cmp td{padding:13px 16px;border-bottom:1px solid var(--line);color:#374151;vertical-align:top}
+table.cmp td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+table.cmp tr:last-child td{border-bottom:none}
+table.cmp tr:hover td{background:var(--panel2)}
+/* PLACAR (confronto por tema) */
+.placar{display:flex;flex-direction:column;gap:13px}
+.match{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.match .dim{font-size:10.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mute);font-weight:800;text-align:center;margin-bottom:14px}
+.match .vs{display:grid;grid-template-columns:1fr 48px 1fr;gap:12px;align-items:stretch}
+.side{border-radius:12px;padding:15px 16px 14px;border:1px solid var(--line);background:var(--panel2);position:relative}
+.side .who{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.side.mari .who{color:var(--green-d)}
+.side.karol .who{color:var(--gold)}
+.side .txt{font-size:13px;color:#4b5563;line-height:1.45}
+.side.win{border-color:var(--green);background:var(--green-soft);box-shadow:inset 0 0 0 1px var(--green)}
+.side.win.kw{border-color:var(--gold);background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold)}
+.side .pt{position:absolute;top:-9px;right:12px;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:var(--green);color:#fff;padding:3px 9px;border-radius:20px}
+.side.kw .pt{background:var(--gold)}
+.vsmid{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#c2ccc8}
+@media(max-width:680px){.match .vs{grid-template-columns:1fr;gap:10px}.vsmid{display:none}}
+
+/* FÓRMULA / PLAYBOOK */
+.play{counter-reset:p;margin-top:4px}
+.pcard{display:grid;grid-template-columns:52px 1fr;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:14px;transition:.15s}
+.pcard:hover{border-color:var(--green)}
+.pcard .pn{counter-increment:p;width:52px;height:52px;border-radius:13px;background:var(--ink);color:var(--green);font-size:21px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pcard .pn::before{content:counter(p,decimal-leading-zero)}
+.pcard h4{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-.3px}
+.pcard p{font-size:14px;color:#4b5563;line-height:1.6}
+.pcard .ex{font-size:13px;color:#143a31;background:var(--green-soft);border-radius:9px;padding:10px 13px;margin-top:11px;line-height:1.5}
+.pcard .ex b{color:var(--green-d)}
+/* ERRADO x CERTO */
+.ec{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ec .ecx,.ec .ecc{border-radius:11px;padding:12px 14px;font-size:12.5px;line-height:1.5}
+.ec .ecx{background:var(--red-soft);color:#7a2d24}
+.ec .ecc{background:var(--green-soft);color:#143a31}
+.ec .l2{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.ec .ecx .l2{color:var(--red)}
+.ec .ecc .l2{color:var(--green-d)}
+.ec b{color:inherit;font-weight:700}
+@media(max-width:680px){.ec{grid-template-columns:1fr}}
+
+/* REELS */
+.reel-tabs{display:inline-flex;gap:5px;margin-bottom:26px;background:var(--panel2);border:1px solid var(--line);border-radius:40px;padding:5px}
+.rtab{display:flex;align-items:center;gap:9px;background:none;border:none;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--mute);padding:11px 22px;border-radius:34px;cursor:pointer;transition:.18s;white-space:nowrap}
+.rtab .dotg{width:9px;height:9px;border-radius:50%;background:#c4cfca;transition:.18s;flex-shrink:0}
+.rtab:hover{color:var(--ink)}
+.rtab.active{background:var(--ink);color:#fff;box-shadow:0 4px 14px rgba(13,13,13,.20)}
+.rtab[data-p="mari"].active .dotg{background:var(--green);box-shadow:0 0 0 3px rgba(0,202,158,.35)}
+.rtab[data-p="karol"].active .dotg{background:var(--gold);box-shadow:0 0 0 3px rgba(184,134,11,.35)}
+@media(max-width:480px){.reel-tabs{display:flex;width:100%}.rtab{flex:1;justify-content:center;padding:11px 12px;font-size:12.5px}}
+.reel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.reel{display:grid;grid-template-columns:60px 1fr;gap:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;transition:.18s}
+.reel:hover{border-color:var(--green);box-shadow:0 8px 24px rgba(0,202,158,.10);transform:translateY(-2px)}
+.reel .rk{width:60px;height:60px;border-radius:14px;background:linear-gradient(155deg,var(--green),var(--green-d));color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reel.k .rk{background:linear-gradient(155deg,#f5c84b,var(--gold))}
+.reel .views{font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.5px;line-height:1}
+.reel .views span{font-size:12px;color:var(--mute);font-weight:600}
+.reel .ttl{font-size:14px;font-weight:700;color:var(--ink);margin:6px 0 4px;line-height:1.25}
+.reel .fmt{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--green-d);background:var(--green-soft);padding:3px 9px;border-radius:20px;margin-bottom:8px}
+.reel.k .fmt{color:var(--gold);background:var(--gold-soft)}
+.reel .why{font-size:12.5px;color:#4b5563;line-height:1.5}
+.reel .why b{color:var(--ink)}
+.reel .adapt{font-size:12px;color:#143a31;background:var(--green-soft);border-radius:9px;padding:9px 11px;margin-top:10px;line-height:1.45}
+.reel .adapt b{color:var(--green-d)}
+.reel .improve{font-size:12px;color:#7a2d24;background:var(--red-soft);border-radius:9px;padding:9px 11px;margin-top:10px;line-height:1.45}
+.reel .improve b{color:var(--red)}
+.reel .lk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--green-d);text-decoration:none;margin-top:11px}
+.reel .lk:hover{text-decoration:underline}
+.reel.k .lk{color:var(--gold)}
+
+/* IDEAS */
+.idea{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;border-top:4px solid var(--green);height:100%}
+.idea .tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green-d);background:var(--green-soft);padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:11px}
+.idea h4{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:9px;letter-spacing:-.3px}
+.idea .row{font-size:13px;color:#374151;margin-bottom:8px;line-height:1.5}
+.idea .row b{color:var(--ink)}
+.idea .hook{font-size:13px;font-style:italic;color:var(--ink);background:var(--panel2);border-left:3px solid var(--green);padding:9px 12px;border-radius:0 8px 8px 0;margin:9px 0}
+
+/* TIMELINE */
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tl .phase{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;border-top:4px solid var(--green)}
+.tl .phase .ph-n{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--green-d);margin-bottom:4px}
+.tl .phase h4{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:14px}
+.tl .item{margin-bottom:14px}
+.tl .item .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--gold);margin-bottom:3px}
+.tl .item .v{font-size:13px;color:#374151;line-height:1.45}
+.tl .item .v i{color:var(--ink);font-style:normal;font-weight:600}
+
+/* DARK SECTIONS */
+.dark-sec{background:linear-gradient(165deg,#0b0b0b,#13241f);color:#fff;border-bottom:none}
+.dark-sec h2.sec{color:#fff}
+.dark-sec .sec-sub{color:#9fb0aa}
+.dark-sec .sec-sub b{color:#fff}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:6px 0 26px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px;border-top:3px solid var(--green)}
+.stat .v{font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--green);letter-spacing:-1.5px;line-height:1}
+.stat .h{font-size:14px;font-weight:700;color:#fff;margin:10px 0 4px}
+.stat .m{font-size:12px;color:#9fb0aa;line-height:1.45}
+.dark-sec h3.blk{color:#fff}
+.dark-sec p.body{color:#cdd8d3}
+.dark-sec p.body b{color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:22px;border-top:3px solid var(--green)}
+.step .sc{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:9px}
+.step h4{font-size:16px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.2px}
+.step p{font-size:13px;color:#cdd8d3;line-height:1.55;margin-bottom:11px}
+.step .ex{font-size:12px;color:#dff7f0;background:rgba(0,202,158,.1);border:1px solid rgba(0,202,158,.25);border-radius:9px;padding:10px 12px;line-height:1.45}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.oneliner{background:rgba(0,202,158,.08);border:1px solid rgba(0,202,158,.35);border-radius:16px;padding:24px 26px;margin-top:24px}
+.oneliner .lbl{font-size:11px;letter-spacing:2px;color:var(--green);text-transform:uppercase;font-weight:700;margin-bottom:10px}
+.oneliner p{font-size:16px;line-height:1.55;color:#dff7f0;font-weight:500}
+.oneliner b{color:var(--green);font-weight:800}
+.act-list{display:flex;flex-direction:column;gap:13px;margin-top:8px}
+.act-row{display:grid;grid-template-columns:235px 1fr;gap:34px;align-items:start;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--green);border-radius:16px;padding:22px 28px;transition:.18s}
+.act-row:hover{border-color:var(--green);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.act-row .arh{display:flex;align-items:flex-start;gap:12px}
+.act-row .ai{width:38px;height:38px;border-radius:11px;background:rgba(0,202,158,.16);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.act-row .at{font-size:16px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.8px;line-height:1.1}
+.act-row .asub{font-size:11.5px;color:#9fb0aa;margin-top:5px;line-height:1.35}
+.act-row ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px 28px}
+.act-row li{font-size:12.5px;color:#cdd8d3;line-height:1.5;padding-left:17px;position:relative}
+.act-row li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+@media(max-width:760px){.act-row{grid-template-columns:1fr;gap:16px}.act-row ul{grid-template-columns:1fr}}
+
+/* FOOTER */
+.foot{background:var(--ink);color:#7d8c87;padding:34px 0 38px;text-align:center}
+.foot .logo{color:#fff;font-size:19px;margin-bottom:12px;font-weight:800}
+.foot p{font-size:11.5px;letter-spacing:.3px;max-width:780px;margin:0 auto 8px;line-height:1.6}
+.foot b{color:var(--green)}
+
+@media(max-width:860px){
+  .kpi-grid{grid-template-columns:1fr 1fr;transform:translateY(-24px)}
+  .grid2,.grid3,.reel-grid,.tl,.stat3{grid-template-columns:1fr}
+  .act-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.act-grid{grid-template-columns:1fr}.reel{grid-template-columns:1fr}.reel .rk{width:46px;height:46px;font-size:19px}}
+
+/* TOP CRIATIVOS - estilo Reel */
+.reels2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reels2 .padrao{grid-column:1/-1}
+.padrao{background:var(--ink);color:#dfe6e3;border-radius:14px;padding:16px 20px;border-left:4px solid var(--green);font-size:13.5px;line-height:1.6}
+.padrao.k{border-left-color:var(--gold)}
+.padrao b{color:var(--green)}
+.padrao.k b{color:#e6b800}
+.padrao .pl{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:6px}
+.padrao.k .pl{color:var(--gold)}
+.rc{display:grid;grid-template-columns:130px 1fr;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;transition:.18s;box-shadow:0 1px 3px rgba(13,13,13,.04)}
+.rc:hover{border-color:var(--green);box-shadow:0 12px 30px rgba(0,202,158,.10);transform:translateY(-2px)}
+.rc.k:hover{border-color:var(--gold);box-shadow:0 12px 30px rgba(184,134,11,.12)}
+.rthumb{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#10473a 0%,#0b0b0b 92%);display:flex;align-items:center;justify-content:center}
+.rc.k .rthumb{background:linear-gradient(160deg,#6a5113 0%,#0b0b0b 92%)}
+.rthumb::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.10),transparent 62%)}
+.rplay{position:relative;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center}
+.rplay svg{width:15px;height:15px;fill:#fff;margin-left:2px}
+.rrank{position:absolute;top:8px;left:8px;z-index:3;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:rgba(0,0,0,.5);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.rviews{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:20px 10px 9px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);color:#fff;font-size:17px;font-weight:900;line-height:1;letter-spacing:-.5px}
+.rviews small{display:block;font-size:8.5px;font-weight:600;color:#d3ded9;letter-spacing:.4px;margin-top:3px;text-transform:uppercase}
+.rinfo{min-width:0;display:flex;flex-direction:column}
+.rfmt{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--green-d);margin-bottom:5px}
+.rc.k .rfmt{color:var(--gold)}
+.rinfo h4{font-size:14px;font-weight:800;color:var(--ink);line-height:1.2;margin-bottom:8px;letter-spacing:-.2px}
+.rwhy{font-size:12px;color:#4b5563;line-height:1.45;margin-bottom:9px}
+.rwhy b{color:var(--ink)}
+.radapt{font-size:11.5px;color:#143a31;background:var(--green-soft);border-radius:9px;padding:9px 11px;line-height:1.45;margin-bottom:10px}
+.radapt b{color:var(--green-d)}
+.rimprove{font-size:11.5px;color:#7a2d24;background:var(--red-soft);border-radius:9px;padding:9px 11px;line-height:1.45;margin-bottom:10px}
+.rimprove b{color:var(--red)}
+.rlk{font-size:11px;font-weight:800;color:var(--green-d);text-decoration:none;margin-top:auto}
+.rc.k .rlk{color:var(--gold)}
+.rlk:hover{text-decoration:underline}
+
+a.rthumb{text-decoration:none;cursor:pointer}
+.rthumb .rplay{transition:.18s}
+.rthumb:hover .rplay{background:rgba(255,255,255,.30);transform:scale(1.1)}
+.rthumb:hover::after{background:radial-gradient(circle at 50% 36%,rgba(255,255,255,.18),transparent 64%)}
+@media(max-width:880px){.reels2{grid-template-columns:1fr}}
+@media(max-width:430px){.rc{grid-template-columns:96px 1fr;gap:12px}}
+
+/* FICHAS DE CONTEÚDO (Ideias) */
+.fichas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:8px}
+.ficard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;border-top:4px solid var(--green);box-shadow:0 1px 3px rgba(13,13,13,.04);transition:.16s}
+.ficard:hover{border-color:var(--green);box-shadow:0 10px 26px rgba(0,202,158,.08)}
+.ficard .ftag{display:inline-block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green-d);background:var(--green-soft);padding:4px 11px;border-radius:20px;margin-bottom:12px}
+.ficard h4{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px;margin-bottom:14px}
+.ficard .fhook{background:var(--panel2);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:11px 13px;margin-bottom:12px;font-size:13.5px;font-style:italic;color:var(--ink);line-height:1.45}
+.ficard .frow{margin-bottom:11px;font-size:13px;color:#4b5563;line-height:1.5}
+.ficard .fwhy{font-size:12.5px;color:#143a31;background:var(--green-soft);border-radius:9px;padding:10px 12px;line-height:1.5}
+.fl{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--mute);margin-bottom:4px}
+.fhook .fl,.fwhy .fl{color:var(--green-d)}
+.ficard .frow b,.ficard .fwhy b{color:var(--ink)}
+@media(max-width:760px){.fichas{grid-template-columns:1fr}}
+
+/* SAGAS - accordion */
+.sagas{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.sgitem{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;overflow:hidden;transition:.18s}
+.sgitem.open{border-color:var(--green);background:rgba(0,202,158,.05)}
+.sghead{width:100%;display:flex;align-items:center;gap:14px;background:none;border:none;cursor:pointer;padding:17px 20px;font-family:inherit;text-align:left}
+.sgtag{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green);background:rgba(0,202,158,.13);padding:5px 11px;border-radius:20px;white-space:nowrap}
+.sgname{flex:1;font-size:15.5px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.sgchev{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:var(--green);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.2s;flex-shrink:0}
+.sgitem.open .sgchev{transform:rotate(45deg);background:var(--green);color:#0b0b0b;border-color:var(--green)}
+.sgbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.sgitem.open .sgbody{grid-template-rows:1fr}
+.sgeps{overflow:hidden;min-height:0;padding:0 20px;display:flex;flex-direction:column;gap:10px}
+.sgitem.open .sgeps{padding-bottom:18px}
+.sgep{background:rgba(0,0,0,.28);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:11px 14px}
+.sgep .sgc{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--green);margin-bottom:5px}
+.sgep p{font-size:13px;color:#dfe6e3;line-height:1.45;margin:0}
+.sgep p i{color:#9fb0aa;font-style:normal}
+@media(max-width:560px){.sgname{font-size:14px}.sgtag{display:none}}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-in">
+    <div class="tn-logo">keep<b>ads</b><span class="dot"></span></div>
+    <div class="tn-links">
+      <a href="#topo" class="active">Visão geral</a>
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#mari">Mari</a>
+      <a href="#karol">Karol</a>
+      <a href="#comparativo">Comparativo</a>
+      <a href="#formula">A Fórmula</a>
+      <a href="#criativos">Top Criativos</a>
+      <a href="#ideias">Ideias</a>
+      <a href="#saga">Efeito Saga</a>
+      <a href="#plano">Plano de Ação</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE: VISÃO GERAL -->
+<div class="page active" id="topo">
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">keep<b>ads</b><span class="dot"></span></div>
+      <div class="tagline">performance &amp; estratégia</div>
+    </div>
+    <div class="kick">Relatório estratégico de conteúdo</div>
+    <h1>Mari Menezes <span class="x">×</span> Karol Babadeira</h1>
+    <p class="sub">Aqui a gente mostra por que os Reels da Mari Menezes batem de 15M a 37M de views, enquanto a Karol, que já bateu 44M, hoje fica na faixa de 100K a 900K. Olhando os conteúdos das duas, mapeamos o que dá pra modelar e transformamos num plano de conteúdo pronto pra equipe colocar pra rodar.</p>
+  </div>
+</header>
+
+<!-- FICHA DO ESTUDO · faixa branca -->
+<div class="metodo-band">
+  <div class="wrap">
+    <div class="eyebrow">Como conduzimos a análise</div>
+    <div class="metodo">
+      <div class="mcard"><div class="mside"><span class="mn">01</span><span class="mk">Objetivo</span></div><div class="mv">Entender o que faz o conteúdo da Mari viralizar e mapear o que a Karol pode modelar para o nicho dela, <b>sem perder a própria identidade</b>.</div></div>
+      <div class="mcard"><div class="mside"><span class="mn">02</span><span class="mk">Base de análise</span></div><div class="mv">Mapeamos os <b>10 maiores criativos de cada perfil</b> (20 no total): views, comentários e engajamento. De cada Reel decodificamos posicionamento, formato, hook, estrutura e legenda, e cruzamos os dois perfis para isolar o padrão que separa um viral de milhões de um vídeo de centenas de milhares.</div></div>
+      <div class="mcard"><div class="mside"><span class="mn">03</span><span class="mk">O que a reunião entrega</span></div><div class="mv">Diagnóstico, a <b>fórmula de viralização</b>, ideias de conteúdo prontas e um plano de ação por eixo para a equipe rodar.</div></div>
+    </div>
+  </div>
+</div>
+
+
+</div><!-- /page topo -->
+
+<!-- DIAGNÓSTICO -->
+<section class="page" id="diagnostico">
+  <div class="wrap">
+    <div class="eyebrow">O diagnóstico em 1 minuto</div>
+    <h2 class="sec">Não é a viagem. É o que ela faz na viagem.</h2>
+    <p class="sec-sub">As duas têm a mesma matéria-prima: carisma, viagem, beleza e público feminino. Então por que uma bate 37M e a outra trava em 300K? A diferença não está no cenário, está em <b>como cada uma monta o conteúdo pra prender e fazer comentar</b>. Os três pilares abaixo são o motor da Mari.</p>
+    <div class="diag">
+      <div class="drow">
+        <div class="dhead"><div class="ico2">🎭</div><div class="dnum">Pilar 01</div><h3>O cenário é só pano de fundo</h3></div>
+        <div class="dbody">
+          <p>A Mari não filma o ponto turístico nem o jogo. Ela aponta a câmera pra <b>própria reação dentro daquilo</b>. O lugar (Copa, Nova York, estádio) é só o palco; o que vira conteúdo é o comportamento dela ali, o jeito que ela reage, se atrapalha ou comenta a situação.</p>
+          <div class="micro2"><span class="mt">Por que funciona</span>O algoritmo do Reels distribui pra quem se <b>identifica</b>, não pra quem quer ver paisagem bonita. A reação humana dispara o gatilho do "isso é tão eu", e identificação é o que faz a pessoa marcar a amiga e compartilhar. Compartilhamento é o sinal que mais empurra o vídeo pra <b>fora da base de seguidores</b>, que é onde a viralização realmente acontece.</div>
+          <div class="exf2"><span class="mt">Exemplo real</span>Em vez de mostrar a Times Square bonita, ela mostra o choque cultural de brasileiros fazendo barulho no meio dela. Em vez de filmar o jogo, ela mostra a si mesma <b>sem saber o nome de nenhum jogador</b>. O cenário é o mesmo de qualquer turista, a diferença é que ela transforma em cena.</div>
+        </div>
+      </div>
+      <div class="drow">
+        <div class="dhead"><div class="ico2">🔁</div><div class="dnum">Pilar 02</div><h3>Saga, não post isolado</h3></div>
+        <div class="dbody">
+          <p>Ela não posta um vídeo que começa e termina. Abre uma <b>novela em capítulos</b> e deixa o público fisgado no "e aí, o que vai acontecer no próximo?". Cada episódio puxa o seguinte.</p>
+          <div class="micro2"><span class="mt">Por que funciona</span>Quem comenta no capítulo 1 é exatamente o público que o algoritmo prioriza pra entregar o capítulo 2. Ou seja, a saga cria <b>recorrência sozinha</b>: um viral vira uma sequência de virais. E como cada capítulo pede um comentário ("será que ela acha?"), o volume de comentários dispara, um dos sinais de engajamento mais fortes pro alcance.</div>
+          <div class="exf2"><span class="mt">Exemplo real</span>A "Saga do Mohamed" (ela procurando um torcedor marroquino pelo estádio) fez <b>22M de views e 33,6K comentários</b>. O público não só assistiu, virou investigador junto, marcando gente e dando pistas nos comentários.</div>
+        </div>
+      </div>
+      <div class="drow">
+        <div class="dhead"><div class="ico2">⚡</div><div class="dnum">Pilar 03</div><h3>Atrito real retém</h3></div>
+        <div class="dbody">
+          <p>Quando ela aborda um estranho ou provoca um torcedor rival, cria uma <b>tensão genuína</b>: vai dar certo ou vai dar ruim? Esse "não sei o que vem agora" segura a pessoa até o fim do vídeo.</p>
+          <div class="micro2"><span class="mt">Por que funciona</span>Retenção, ou seja, quanto tempo a pessoa assiste, é a <b>métrica número 1</b> do algoritmo de Reels. Vídeo perfeitinho, posado e seguro não gera dúvida nenhuma, então o dedo já sobe pra pular. Atrito real cria suspense, e quanto mais gente assiste até o final, mais o algoritmo entende que o vídeo é bom e entrega pra mais gente.</div>
+          <div class="exf2"><span class="mt">Exemplo real</span>Ela dança e provoca um torcedor marroquino na arquibancada (<b>37,3M de views</b>). Ninguém sabe se ele vai rir junto ou se irritar, e é justamente essa incerteza que faz todo mundo assistir até o fim pra ver no que dá.</div>
+        </div>
+      </div>
+    </div>
+    <h3 class="blk">A engenharia de retenção, destrinchada</h3>
+    <p class="body">Repara que nada disso é sobre viagem. Os três pilares acima viram <b>quatro alavancas</b> que a Karol pode colar em qualquer conteúdo dela, do supermercado à viagem na Ásia. O que ela importa da Mari é a estrutura, não o assunto.</p>
+    <div class="grid2" style="margin-top:6px">
+      <div class="card"><h3>🔁 Saga</h3><p>Transformar um conteúdo numa <b>missão em capítulos</b> (parte 1, parte 2...). Em vez de "achei isso no mercado", vira "desafio: montar um jantar com 20 dólares na China, parte 1". Cria recorrência e faz o público voltar.</p></div>
+      <div class="card"><h3>🤝 Abordagem real</h3><p>Sair do quarto de hotel e <b>interagir com gente de verdade</b> (vendedor, atendente, desconhecido na rua). É o que gera o atrito e a tensão "vai dar certo ou não?" que segura o vídeo até o fim.</p></div>
+      <div class="card"><h3>🎯 Hook POV</h3><p>Texto na tela nos <b>3 primeiros segundos</b> ligando o vídeo a um sentimento universal. Ex: "pov: você é a CEO, a modelo e a social media ao mesmo tempo". Faz a pessoa pensar "essa sou eu" e parar de rolar.</p></div>
+      <div class="card"><h3>💬 Legenda que convoca</h3><p>Terminar a legenda com uma <b>pergunta que obriga o comentário</b>, em vez de só descrever. "Comprariam ou deixo pra lá?" no lugar de "#japao #viagem". Comentário puxa alcance.</p></div>
+    </div>
+    <div class="callout">
+      <div class="lbl">A frase para levar da reunião</div>
+      <p>A Karol <b>não precisa virar a Mari</b>, e nem deveria. Ela já bateu 44M de views, ou seja, a fórmula vencedora já mora dentro dela. O que falta não é trocar de nicho, é importar a <b>engenharia de retenção</b> (essas 4 alavancas) e plugar no DNA dela: supermercado, economia, Ásia e beleza. No fundo, é a diferença entre <b>"mostrar"</b> o conteúdo e fazer o público <b>"viver"</b> o conteúdo, e é exatamente isso que separa um vídeo de 300K de um de 30M.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARI -->
+<section class="page" id="mari">
+  <div class="wrap">
+    <div class="eyebrow">Perfil 01 · @marimenezees_ · 8,8M seguidores</div>
+    <h2 class="sec">Por dentro do que faz a Mari estourar</h2>
+    <p class="sec-sub">O sucesso dela não é sorte nem "lifestyle genérico". É uma estratégia bem intencional: humor de observação somado a sagas que puxam o público pra dentro. E tem um detalhe que muda tudo, o motor de crescimento dela <b>não está nos 8,8M de seguidores</b>, está no alcance gigante em quem ainda não segue. Vídeos de 15M, 22M e até 37M de views, ou seja, muito mais que a própria base.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Posicionamento real</h3>
+        <p>A bio dela diz "Digital Influencer | Lifestyle" e os destaques são por destino (NYC, Suíça, Paris, Ibiza). Mas o posicionamento de verdade é outro: <b>"a amiga brasileira sem filtro no exterior"</b>. O nicho não é viagem de luxo, é humor de comportamento e quebra de protocolo social, com os grandes eventos servindo só de cenário.</p>
+        <p>O público é mulheres e jovens que querem entretenimento leve, se identificam com situações de relacionamento e curtem aquele orgulho "brasileiro raiz" no meio dos gringos. O fã-clube já tem nome próprio: as <b>"marianetes"</b>.</p>
+        <div class="exf"><span class="mt">Na prática</span>Ela posta da Times Square, mas o vídeo é sobre <b>brasileiro fazendo bagunça</b> no meio dela, não sobre o cartão-postal.</div>
+      </div>
+      <div class="card">
+        <h3>Comunicação e identidade visual</h3>
+        <p>O estilo é <b>conversa, não palestra</b>: ela não fala para o público, fala com o público. As legendas quase nunca descrevem o que está no vídeo, elas terminam em pergunta ou pedido de ajuda (<i>"Será que não vamos achar mesmo?"</i>, <i>"Devo ir no jogo amanhã?"</i>).</p>
+        <p>Visualmente, ela é sempre o centro da cena, com roupas chamativas (a camisa do Brasil é marca registrada) que contrastam com o ambiente. A edição é rápida e direta, quase sempre um POV em clipe único ou cortes secos de abordagem, nada rebuscado.</p>
+        <div class="exf"><span class="mt">Na prática</span>A legenda <b>"Será que não vamos achar?"</b> fez o público procurar junto, em vez de só assistir e seguir o feed.</div>
+      </div>
+    </div>
+
+    <h3 class="blk">Formatos e temas que mais performam</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3>O que mais performa (com os números)</h3>
+        <ul class="clean">
+          <li><b>Saga de busca em evento quente</b> ·a "Saga do Mohamed" virou o público em investigador. <b>22M views, 33,6K comentários</b>.</li>
+          <li><b>Choque cultural / abordagem</b> ·provocar um torcedor rival com brasilidade. O maior viral dela: <b>37,3M</b> (dança com torcedor marroquino).</li>
+          <li><b>Identificação feminina sobre futebol</b> ·"estou no estádio só pela vibe, sem saber o nome dos jogadores". <b>16,7M</b>.</li>
+          <li><b>Humor de relacionamento (POV)</b> ·ciúme, "o corno é o último a saber" e afins. <b>15,7M</b>.</li>
+        </ul>
+        <div class="exf"><span class="mt">Padrão</span>Todos têm uma coisa em comum: <b>gente real reagindo a uma situação real</b>. Nenhum é dublagem ou vídeo posado.</div>
+      </div>
+      <div class="card dark">
+        <h3>Gatilhos de atenção (hooks)</h3>
+        <p>Ela é mestra na <b>quebra de expectativa nos 3 primeiros segundos</b>: movimento rápido, cores fortes (o verde e amarelo aparecem muito) e o texto clássico <b>"pov: [situação universal]"</b> na tela, que faz a pessoa parar de rolar pra ler.</p>
+        <p>A arma secreta é a <b>continuidade via saga</b>: o vídeo não acaba, ele promete um capítulo 2. E ela ainda usa a <b>provocação leve</b>, que gera tanto apoio ("Mariana, só seja assim sempre") quanto hate leve ("que música horrível"). Os dois enchem os comentários, e comentário, pro algoritmo, é combustível.</p>
+      </div>
+    </div>
+
+    <h3 class="blk">Carisma e presença de câmera</h3>
+    <p class="body">O carisma dela é altíssimo e vem de uma coisa só: <b>desinibição</b>. A presença de câmera não é de quem posa, é de quem está vivendo a cena de verdade. Ela gesticula muito, ri das próprias piadas, dança no meio da rua e não tem o menor receio de abordar um estranho. É essa naturalidade que transforma um momento bobo (estar na arquibancada) em conteúdo de <b>identificação universal</b>, e é isso que explica os números fora da curva.</p>
+    <p class="body">Resumindo: ela não depende de roteiro perfeito nem de produção cara. Depende de <b>coragem de se expor</b> e de instinto pra sacar a situação engraçada onde os outros só veem um passeio comum.</p>
+
+    <div class="grid2" style="margin-top:8px">
+      <div class="cross"><div class="tag">Pontos fortes</div><h4>O que a sustenta</h4>
+        <ul class="clean check"><li>Domínio absoluto do POV para identificação imediata.</li><li>Capacidade de criar sagas que retêm o público por dias.</li><li>Coragem para o humor de abordagem real na rua, não só dublagem em casa.</li></ul>
+      </div>
+      <div class="cross err"><div class="tag">Pontos cegos</div><h4>Onde ela é vulnerável</h4>
+        <ul class="clean x"><li>Altamente dependente de grandes eventos e viagens internacionais para o pico.</li><li>Fora do contexto de Copa ou NYC, o engajamento natural cai.</li><li>Dificuldade em manter o humor de observação na rotina diária comum.</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAROL -->
+<section class="page" id="karol">
+  <div class="wrap">
+    <div class="eyebrow">Perfil 02 · @karolbabadeira</div>
+    <h2 class="sec">A Karol já bateu 44M. Então por que travou?</h2>
+    <p class="sec-sub">Diferente da Mari, aqui o problema não é falta de potencial, é o contrário: a Karol <b>já provou que sabe viralizar</b> (44M e 27M no histórico). O que aconteceu foi uma transição de conteúdo que pisou no freio do engajamento. A base é forte, o que falta é a engenharia de retenção que vimos na Mari.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Posicionamento e proposta</h3>
+        <p>O posicionamento dela é multifacetado e bem comercial: <b>"1ª Influencer de Supermercados"</b>, sócia da SkinKarol, identidade étnica forte ("Brasileira Japonesa Chinesa") e até comunidade própria, o <b>"Clube das Kabritas"</b>.</p>
+        <p>O nicho mistura três coisas: <b>utilidade</b> (economia, supermercado, receita), <b>viagem</b> (Ásia e Europa) e <b>beleza</b>. O público são mulheres que querem dica prática, acompanham a vida de empreendedora e se inspiram nas viagens de alto padrão.</p>
+        <div class="exf"><span class="mt">Na prática</span>O quadro do CPF no mercado (dar a compra pra quem tinha o dígito sorteado) bombou justamente por juntar <b>utilidade + jogo</b>, a cara dela.</div>
+      </div>
+      <div class="card">
+        <h3>Estilo, linguagem e visual</h3>
+        <p>A linguagem é direta, enérgica e útil. As legendas costumam ser bem descritivas (ensinam a receita, mostram o preço) e cheias de hashtag. A estética é impecável e polida, alternando a persona de negócios/beleza (SkinKarol, Chanel) com a persona <b>"Kaory in Japan"</b>.</p>
+        <p>E é aqui que mora o risco: essa estética <b>limpa demais</b> às vezes tira a espontaneidade, que é justamente o que o algoritmo de hoje mais recompensa.</p>
+        <div class="exf"><span class="mt">Na prática</span>Vídeo lindo e bem produzido não é o problema. O problema é quando ele fica <b>"seguro" demais</b> e perde a sensação de "ao vivo".</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="lbl">Os dois maiores virais provam a tese</div>
+      <p><b>44,1M views</b> · frango assado no forno com o áudio meme "Careless Whisper" e legenda bem-humorada. &nbsp;|&nbsp; <b>27M views</b> · receita de bebida com gelo para dieta, legenda provocativa: <i>"Essa receita é pra você... que nunca nada tá bom! 😂"</i>. A fórmula vencedora dela é <b>utilidade + tom engraçado/provocativo leve</b>.</p>
+    </div>
+
+    <h3 class="blk">O que funciona x o que trava (com números)</h3>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="color:var(--green-d)">✅ O que já funciona pra ela</h3>
+        <ul class="clean check">
+          <li><b>Receita + humor + áudio certo</b> · frango assado <b>44,1M</b>, receita sincera <b>27M</b>. A combinação vencedora dela.</li>
+          <li><b>Utilidade pura</b> · dica de supermercado, o core dela. O público confia e salva.</li>
+          <li><b>Gamificação</b> · o quadro do CPF, recompensa + tensão de "quem vai ganhar".</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--red)">⚠️ O que está travando</h3>
+        <ul class="clean x">
+          <li><b>Dublagem genérica</b> · trend da Jojo <b>295K</b>, sem contexto próprio. O algoritmo não premia mais.</li>
+          <li><b>Tema quente mal executado</b> · "surfar na Copa" em dublagem <b>930K</b>, daria muito mais se fosse ao vivo na rua.</li>
+          <li><b>Lifestyle só bonito</b> · viagem posada <b>366K a 558K</b>. Falta tensão ou missão pra reter.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="blk">O que está travando o crescimento</h3>
+    <div class="grid2">
+      <div class="cross err"><div class="tag">O gargalo</div><h4>O conteúdo ficou seguro demais</h4>
+        <p>Os Reels estabilizaram em <b>100K a 900K views</b> (muito abaixo do teto de 44M). A causa: parte do humor migrou para <b>memes editados e dublagens</b> (áudio de novela, dublagem da Jojo). O algoritmo atual pune dublagem genérica e recompensa <b>vivência real</b>. Falta colocar o rosto na rua e criar situação espontânea.</p>
+      </div>
+      <div class="cross"><div class="tag">O ativo intacto</div><h4>Carisma + autoridade + persona Kaory</h4>
+        <p>Carisma excelente: <b>energia alta, sorri muito, domina a câmera</b> (herança de quem dá palestra e vende produto). A naturalidade dela brilha quando está <b>fazendo algo</b> (cozinhando o frango de 44M), não quando só posa. Tem autoridade declarada em supermercado/economia e o diferencial visual étnico, ativos que a Mari não tem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section class="page" id="comparativo">
+  <div class="wrap">
+    <div class="eyebrow">Lado a lado</div>
+    <h2 class="sec">Comparativo estratégico</h2>
+    <p class="sec-sub">Bases parecidas, execução estruturalmente diferente. Aqui fica claro o que cada uma faz melhor e o que pode ser modelado.</p>
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="card"><h3 style="color:var(--green-d)">O que a Mari faz melhor</h3>
+        <ul class="clean">
+          <li><b>Humor de interação real:</b> não tem medo do cringe, aborda estranhos, cria humor do choque cultural.</li>
+          <li><b>Retenção via sagas:</b> transforma um vídeo em novela; se perde algo, faz o público procurar junto.</li>
+          <li><b>Legendas convocatórias:</b> nunca descreve, sempre pergunta ou desafia.</li>
+          <li><b>Hooks universais:</b> usa POV transformando o específico (estar no estádio) em sentimento universal.</li>
+        </ul>
+      </div>
+      <div class="card"><h3 style="color:var(--gold)">O que a Karol faz melhor</h3>
+        <ul class="clean">
+          <li><b>Autoridade e utilidade:</b> entrega valor prático (preço, economia, produto). É autoridade declarada.</li>
+          <li><b>Identidade visual e étnica:</b> a mistura Brasil/Japão/China é um diferencial memorável.</li>
+          <li><b>Energia de vendas:</b> dicção clara, sabe vender, energia mais "up" e intencional.</li>
+          <li><b>Mecânicas de recompensa:</b> o quadro do CPF no supermercado prova que ela sabe gamificar.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="blk">Placar, ponto a ponto</h3>
+    <div class="placar">
+      <div class="match"><div class="dim">Posicionamento</div>
+        <div class="vs">
+          <div class="side mari"><div class="who">Mari</div><div class="txt">A amiga espontânea e "sem filtro".</div></div>
+          <div class="vsmid">VS</div>
+          <div class="side karol"><div class="who">Karol</div><div class="txt">A empresária útil e energética.</div></div>
+        </div>
+        <div style="text-align:center;font-size:10.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin-top:11px">Empate · as duas têm identidade forte</div>
+      </div>
+      <div class="match"><div class="dim">Identificação</div>
+        <div class="vs">
+          <div class="side mari win"><div class="pt">leva o ponto</div><div class="who">Mari</div><div class="txt">Por falhas, perrengues e reações reais. Dá o "isso é tão eu".</div></div>
+          <div class="vsmid">VS</div>
+          <div class="side karol"><div class="who">Karol</div><div class="txt">Por dicas úteis e rotina. Gera respeito, mas menos partilha.</div></div>
+        </div>
+      </div>
+      <div class="match"><div class="dim">Estrutura do vídeo</div>
+        <div class="vs">
+          <div class="side mari win"><div class="pt">leva o ponto</div><div class="who">Mari</div><div class="txt">Hook POV + ação contínua, sem corte. Cru e "ao vivo".</div></div>
+          <div class="vsmid">VS</div>
+          <div class="side karol"><div class="who">Karol</div><div class="txt">Hook falado/trend + edição elaborada. Bonito, mas previsível.</div></div>
+        </div>
+      </div>
+      <div class="match"><div class="dim">Uso do humor</div>
+        <div class="vs">
+          <div class="side mari win"><div class="pt">leva o ponto</div><div class="who">Mari</div><div class="txt">Humor de situação, vivido na rua. Imprevisível.</div></div>
+          <div class="vsmid">VS</div>
+          <div class="side karol"><div class="who">Karol</div><div class="txt">Humor editado (dublagem, áudio viral). Genérico hoje.</div></div>
+        </div>
+      </div>
+      <div class="match"><div class="dim">Autoridade e valor</div>
+        <div class="vs">
+          <div class="side mari"><div class="who">Mari</div><div class="txt">Entretenimento puro, quase nenhuma utilidade prática.</div></div>
+          <div class="vsmid">VS</div>
+          <div class="side karol win kw"><div class="pt">leva o ponto</div><div class="who">Karol</div><div class="txt">Utilidade real (preço, economia, receita). Público confia e volta.</div></div>
+        </div>
+      </div>
+      <div class="match"><div class="dim">Legenda</div>
+        <div class="vs">
+          <div class="side mari win"><div class="pt">leva o ponto</div><div class="who">Mari</div><div class="txt">Pergunta aberta que convoca o comentário.</div></div>
+          <div class="vsmid">VS</div>
+          <div class="side karol"><div class="who">Karol</div><div class="txt">Descritiva e promocional. Não puxa resposta.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="insight">
+      <div class="lbl">Placar final · Mari 4 x 1 Karol (1 empate)</div>
+      <p>A leitura não é "a Mari é melhor". É que cada uma ganha numa metade do jogo: a <b>Mari domina a estrutura de engajamento</b> (como prender e fazer comentar) e a <b>Karol domina autoridade e valor</b> (o que sustenta o crescimento no tempo). A jogada é simples: a Karol <b>mantém o ponto dela</b> e <b>rouba os 4 da Mari</b>.</p>
+    </div>
+    <div class="callout">
+      <div class="lbl">Por que a performance é tão diferente hoje</div>
+      <p>Resume-se a duas palavras: <b>atrito e algoritmo</b>. O feed está saturado de vídeo perfeitamente editado e dublagem de áudio em alta. O que retém hoje é o <b>atrito real</b>, situações que parecem que podem dar errado a qualquer segundo. Quando a Mari provoca o torcedor marroquino, há tensão e resolução. A Karol, hoje, entrega vídeos muito "seguros": lindos, bem feitos, inofensivos. Sem tensão, sem retenção. No frango (44M) havia quebra de expectativa; no CPF, havia tensão de "quem vai ganhar".</p>
+    </div>
+  </div>
+</section>
+
+<!-- A FÓRMULA -->
+<section class="page" id="formula">
+  <div class="wrap">
+    <div class="eyebrow">O pulo do gato</div>
+    <h2 class="sec">A fórmula pra Karol estourar (5 alavancas)</h2>
+    <p class="sec-sub">A parte pra equipe colar na parede. Não é copiar a Mari, é pegar a estrutura de engajamento dela e plugar no conteúdo da Karol. Cinco alavancas, cada uma com o <b>jeito errado</b> e o <b>jeito certo</b> de fazer.</p>
+    <div class="play">
+      <div class="pcard"><div class="pn"></div><div>
+        <h4>Trocar a dublagem pela abordagem</h4>
+        <p>Usar a energia alta da Karol pra <b>interagir com gente real</b> nas viagens e eventos, em vez de dublar áudio sozinha no quarto. Interação cria a tensão "vai dar certo ou não?" que segura o vídeo até o fim.</p>
+        <div class="ec">
+          <div class="ecx"><span class="l2">✕ Errado</span>Dublar o áudio da Jojo sozinha no espelho do hotel.</div>
+          <div class="ecc"><span class="l2">✓ Certo</span>Abordar o vendedor gringo tentando explicar "vai dar namoro" e filmar a reação dele.</div>
+        </div>
+      </div></div>
+      <div class="pcard"><div class="pn"></div><div>
+        <h4>Transformar dica em saga</h4>
+        <p>Em vez de um Reel que começa e acaba, abrir uma <b>missão em partes</b>. O público volta pro capítulo 2 e o algoritmo reentrega pra quem comentou no 1.</p>
+        <div class="ec">
+          <div class="ecx"><span class="l2">✕ Errado</span>"Olha o preço da carne em Nova York" (vídeo fechado, sem gancho).</div>
+          <div class="ecc"><span class="l2">✓ Certo</span>"Desafio: churrasco em NY com 50 dólares. Parte 1: a caçada no mercado."</div>
+        </div>
+      </div></div>
+      <div class="pcard"><div class="pn"></div><div>
+        <h4>Adotar o hook POV universal</h4>
+        <p>Texto na tela nos <b>3 primeiros segundos</b> ligando o vídeo a um sentimento que todo mundo tem. Faz a pessoa pensar "essa sou eu" e parar de rolar.</p>
+        <div class="ec">
+          <div class="ecx"><span class="l2">✕ Errado</span>"Oi gente, hoje eu vim mostrar pra vocês..."</div>
+          <div class="ecc"><span class="l2">✓ Certo</span>"pov: você é a CEO, a modelo e a social media ao mesmo tempo."</div>
+        </div>
+      </div></div>
+      <div class="pcard"><div class="pn"></div><div>
+        <h4>Legenda que convoca, nunca que descreve</h4>
+        <p>Terminar a legenda com uma <b>pergunta que obriga o comentário</b>, em vez de só descrever. Comentário é o sinal que mais puxa alcance.</p>
+        <div class="ec">
+          <div class="ecx"><span class="l2">✕ Errado</span>"Que supermercado lindo em Tóquio! #japao #viagem #fyp"</div>
+          <div class="ecc"><span class="l2">✓ Certo</span>"Achei melancia quadrada por 100 dólares. Comprariam ou deixo pra lá? Me ajudem."</div>
+        </div>
+      </div></div>
+      <div class="pcard"><div class="pn"></div><div>
+        <h4>Sujar a estética (injetar atrito)</h4>
+        <p>Mostrar o que dá errado. Câmera na mão, bastidor caótico, perrengue real. Isso gera empatia e a sensação de <b>"ao vivo"</b> que retém. O erro é o conteúdo.</p>
+        <div class="ec">
+          <div class="ecx"><span class="l2">✕ Errado</span>Só o take perfeito: cabelo impecável, tudo no lugar, parecendo publi.</div>
+          <div class="ecc"><span class="l2">✓ Certo</span>O cabelo destruído depois de 15h de voo + o preço absurdo que ela pagou sem querer por não entender a moeda.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOP CRIATIVOS -->
+<section class="page" id="criativos">
+  <div class="wrap">
+    <div class="eyebrow">A prova nos números</div>
+    <h2 class="sec">Os Reels que mais bombaram (com link)</h2>
+    <p class="sec-sub">Os criativos campeões das duas, com as views reais e o link pra abrir no Instagram. Nos da Mari, mostro como a Karol adapta; nos da Karol, o que já funciona e o que mudaria.</p>
+    <div class="reel-tabs">
+      <button class="rtab active" data-p="mari" onclick="showReels('mari',this)"><span class="dotg"></span>Top 10 Mari Menezes</button>
+      <button class="rtab" data-p="karol" onclick="showReels('karol',this)"><span class="dotg"></span>Top 10 Karol Babadeira</button>
+    </div>
+
+    <div id="reels-mari" class="reels2">
+<div class="padrao"><span class="pl">O padrão dos 10</span>Repara no fio condutor: <b>9 dos 10 são gente real reagindo a uma situação</b> (abordagem, POV ou saga). Nenhum é dublagem ou vídeo posado. É exatamente isso que a Karol precisa importar.</div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/reel/DZioHvUN46M/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">1</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">37,3M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">POV · Dança no estádio</span>
+          <h4>Dança e provocação (Brasil x Marrocos)</h4>
+          <p class="rwhy"><b>Por que estourou:</b> humor físico + música em alta + confronto amistoso. Não depende de idioma, o que liberou alcance global (comentários em árabe).</p>
+          <div class="radapt"><b>Karol adapta:</b> reação ou dancinha com torcedores de outro país, focando na expressão facial e no contraste visual.</div>
+          <a class="rlk" href="https://www.instagram.com/reel/DZioHvUN46M/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZqWlb9Nrgr/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">2</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">22M<small>views · 33,6K coment.</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Interativo · Busca por torcedor</span>
+          <h4>A Saga do Mohamed</h4>
+          <p class="rwhy"><b>Por que estourou:</b> transformou o público em co-autor de uma novela. A legenda convocatória ("será que não vamos achar mesmo?") explodiu os comentários.</p>
+          <div class="radapt"><b>Karol adapta:</b> criar uma missão no exterior ("Kabritas, preciso achar o protetor solar X no Japão, quem me ajuda?").</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZqWlb9Nrgr/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZoBDdtNbiy/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">3</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">21,6M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Abordagem</span>
+          <h4>Interação e selfie com torcedores</h4>
+          <p class="rwhy"><b>Por que estourou:</b> a coragem de interagir com estranhos gera retenção (o público quer ver se a pessoa vai reagir bem ou mal).</p>
+          <div class="radapt"><b>Karol adapta:</b> abordar brasileiros no exterior e capturar a reação genuína da interação.</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZoBDdtNbiy/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZn6rIENqpA/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">4</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">16,7M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">POV · Sem saber o jogador</span>
+          <h4>Identificação feminina no futebol</h4>
+          <p class="rwhy"><b>Por que estourou:</b> pegou um sentimento universal feminino e colocou num evento de alta busca.</p>
+          <div class="radapt"><b>Karol adapta:</b> "eu indo no supermercado na China fingindo que sei ler os rótulos."</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZn6rIENqpA/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZqqS7BtulC/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">5</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">15,7M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">POV · Ciúme</span>
+          <h4>Humor de grupo (ciúme)</h4>
+          <p class="rwhy"><b>Por que estourou:</b> tema universal de relacionamento e ciúme, altamente compartilhável entre amigas.</p>
+          <div class="radapt"><b>Karol adapta:</b> POV de relacionamento na rotina dela ("meu marido quando vê o extrato das minhas compras").</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZqqS7BtulC/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/reel/DZqhFnrNfYR/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">6</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">9,7M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">POV · Vim pelo conteúdo</span>
+          <h4>A quebra de expectativa</h4>
+          <p class="rwhy"><b>Por que estourou:</b> auto-ironia. Ela ri de si mesma e o público ri junto.</p>
+          <div class="radapt"><b>Karol adapta:</b> prometer glamour na viagem e mostrar um perrengue real logo em seguida.</div>
+          <a class="rlk" href="https://www.instagram.com/reel/DZqhFnrNfYR/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZoSnOMNNZq/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">7</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">7,5M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Interação · Casal argentino</span>
+          <h4>Rivalidade amistosa</h4>
+          <p class="rwhy"><b>Por que estourou:</b> explora a rivalidade clássica do futebol com leveza, gerando debate nos comentários.</p>
+          <div class="radapt"><b>Karol adapta:</b> "duelo" leve Brasil x país visitado, sobre comida, preço ou costume.</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZoSnOMNNZq/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZqGQ55tcjj/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">8</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">6,3M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">POV · Brasil todo hoje</span>
+          <h4>Humor nacional no exterior</h4>
+          <p class="rwhy"><b>Por que estourou:</b> sentimento de pertencimento e orgulho nacional, que viraliza por compartilhamento.</p>
+          <div class="radapt"><b>Karol adapta:</b> usar a persona asiática + brasileira pra "bugar" o gringo e exaltar a brasilidade.</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZqGQ55tcjj/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZqaZ65Nxu_/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">9</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">5,9M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Reação · Comemoração</span>
+          <h4>O caos do pós-jogo</h4>
+          <p class="rwhy"><b>Por que estourou:</b> energia alta, barulho e vibração genuína. Emoção real é contagiosa.</p>
+          <div class="radapt"><b>Karol adapta:</b> capturar a euforia real de um momento (chegada num destino, achado raro numa loja).</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZqaZ65Nxu_/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc">
+        <a class="rthumb" href="https://www.instagram.com/marimenezees_/reel/DZq7DTLN1Qi/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">10</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">4M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">POV</span>
+          <h4>O choque de realidade</h4>
+          <p class="rwhy"><b>Por que estourou:</b> consistência da fórmula POV com situações relacionáveis, funciona em escala mesmo fora do pico.</p>
+          <div class="radapt"><b>Karol adapta:</b> manter cadência de POVs do cotidiano dela, não só nos grandes eventos.</div>
+          <a class="rlk" href="https://www.instagram.com/marimenezees_/reel/DZq7DTLN1Qi/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="reels-karol" class="reels2" style="display:none">
+<div class="padrao k"><span class="pl">O padrão dos 10</span>Olha o contraste: os 2 que explodiram (44M e 27M) são <b>ação real + humor + áudio certo</b>. Os que travaram são <b>dublagem e lifestyle posado</b>. A fórmula vencedora dela já existe, é só voltar pra ela.</div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/Cz9ulNgPWry/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">1</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">44,1M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Culinária / Humor</span>
+          <h4>O maior viral: frango assado</h4>
+          <p class="rwhy"><b>Por que estourou:</b> união perfeita de visual satisfatório (comida) + áudio meme (Careless Whisper) + legenda engraçada. Prova que humor com utilidade funciona pra ela.</p>
+          <div class="radapt"><b>Leitura:</b> este é o teto dela. A fórmula "utilidade + humor + áudio certo" é o ponto de partida pra reescalar.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/Cz9ulNgPWry/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/C2-KAVsLXOW/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">2</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">27M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Receita / Humor</span>
+          <h4>A receita sincera</h4>
+          <p class="rwhy"><b>Por que estourou:</b> título provocativo ("pra você que nunca nada tá bom") atrai quem faz dieta, somado a uma receita real e útil.</p>
+          <div class="radapt"><b>Leitura:</b> a provocação leve na legenda é uma arma que ela já domina. Faltou transformar em saga.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/C2-KAVsLXOW/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/Cx-zAbVr5Kb/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">3</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">1M<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Publi</span>
+          <h4>Publi com entretenimento (McDonald's)</h4>
+          <p class="rwhy"><b>Por que estourou:</b> estética impecável misturada à familiaridade de uma marca global.</p>
+          <div class="radapt"><b>Leitura:</b> prova que dá pra fazer publi performar. Ainda abaixo do teto por faltar tensão e vivência.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/Cx-zAbVr5Kb/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/DZkRrGRuwkn/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">4</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">930K<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Meme editado</span>
+          <h4>A tentativa de surfar na Copa</h4>
+          <p class="rwhy"><b>Por que estourou:</b> usou um tema em alta (jogo do Brasil).</p>
+          <div class="rimprove"><b>O que mudaria:</b> teria viralizado muito mais se fosse ela na rua, e não apenas uma dublagem editada. É o gargalo atual.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/DZkRrGRuwkn/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/DZpgTH7uM4o/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">5</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">295K<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Dublagem</span>
+          <h4>A trend de humor (áudio Jojo)</h4>
+          <p class="rwhy"><b>Por que estourou:</b> surfou num áudio em alta.</p>
+          <div class="rimprove"><b>O que mudaria:</b> falta contexto próprio, é dublagem genérica. O algoritmo não premia mais isso.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/DZpgTH7uM4o/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/DZnRTmLu_Er/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">6</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">494K<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Lifestyle · Japão</span>
+          <h4>Luxo no exterior (Chanel)</h4>
+          <p class="rwhy"><b>Por que estourou:</b> desperta curiosidade sobre compras de luxo no exterior.</p>
+          <div class="rimprove"><b>O que mudaria:</b> falta o "perrengue real" ou a missão que gera identificação além da aspiração.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/DZnRTmLu_Er/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/DZgRrMEvAEq/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">7</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">558K<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Viagem</span>
+          <h4>Persona Kaory (estética Japão)</h4>
+          <p class="rwhy"><b>Por que estourou:</b> visual muito forte, reforçando a identidade étnica dela, um ativo único.</p>
+          <div class="radapt"><b>Leitura:</b> a persona Kaory é ouro. Combinada com abordagem real vira diferencial imbatível.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/DZgRrMEvAEq/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/DZh-oahO0Mz/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">8</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">398K<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Dica · Supermercado</span>
+          <h4>Utilidade e economia</h4>
+          <p class="rwhy"><b>Por que estourou:</b> é o core business dela. O público confia nela pra esse tipo de informação.</p>
+          <div class="radapt"><b>Leitura:</b> a autoridade está sólida. Falta dar formato de saga ou missão a essas dicas.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/DZh-oahO0Mz/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/reel/DZhlQLZv0dF/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">9</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">366K<small>views</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Viagem</span>
+          <h4>Lifestyle de viagem</h4>
+          <p class="rwhy"><b>Por que estourou:</b> estética aspiracional bem executada.</p>
+          <div class="rimprove"><b>O que mudaria:</b> "lindo" não retém sozinho hoje. Precisa de tensão, missão ou humor de observação.</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/reel/DZhlQLZv0dF/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+      <div class="rc k">
+        <a class="rthumb" href="https://www.instagram.com/karolbabadeira/" target="_blank" rel="noopener" title="Ver no Instagram"><span class="rrank">10</span><span class="rplay"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="rviews">Formato<small>de referência</small></span></a>
+        <div class="rinfo">
+          <span class="rfmt">Gamificação · CPF</span>
+          <h4>A dinâmica do CPF</h4>
+          <p class="rwhy"><b>Por que estourou:</b> gamificação + recompensa financeira + tensão real de "quem vai ganhar". É o formato mais forte da Karol.</p>
+          <div class="radapt"><b>Karol adapta:</b> trazer a dinâmica pro perfil pessoal nas viagens (pagar a conta de quem acertar uma pergunta sobre o Brasil ou tiver o CPF sorteado).</div>
+          <a class="rlk" href="https://www.instagram.com/karolbabadeira/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="blk">Leitura cruzada · o erro a cortar e o modelo a replicar</h3>
+    <div class="grid2">
+      <div class="cross err"><div class="tag">O erro · "Surfar na Copa" (930K)</div><h4>Tema quente, execução fria</h4>
+        <p>Pegou um evento de altíssima busca (jogo do Brasil) e o transformou numa <b>dublagem editada</b> sozinha. O tema entregou alcance inicial, mas a falta de vivência real travou a retenção. Resultado: 930K, longe do que o tema permitia.</p></div>
+      <div class="cross"><div class="tag">O modelo · Frango assado (44,1M)</div><h4>Utilidade + humor + ação real</h4>
+        <p>Ela estava <b>fazendo algo</b> (cozinhando), com quebra de expectativa (áudio romântico sobre frango) e legenda bem-humorada. A naturalidade da ação real, não a pose, é o que destravou as dezenas de milhões.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IDEIAS -->
+<section class="page" id="ideias">
+  <div class="wrap">
+    <div class="eyebrow">Para executar já</div>
+    <h2 class="sec">Ideias pra Karol gravar essa semana</h2>
+    <p class="sec-sub">A sacada: pegar o que a Karol JÁ sabe fazer (fala vários idiomas, manja de mercado e economia, transita pela Ásia) e plugar na mecânica viral da Mari (abordagem, reação, choque cultural, saga). Tudo aqui é <b>ficha pronta</b>, é só gravar.</p>
+
+                <h3 class="blk">Quadros novos (pra virar marca registrada)</h3>
+    <div class="fichas">
+      <div class="ficard">
+        <span class="ftag">Quadro fixo · Poliglota</span>
+        <h4>Poliglota disfarçada</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"Fingi que era turista perdida... até soltar a língua deles na cara 👀"</div>
+        <div class="frow"><span class="fl">Formato</span>Em cada país, ela age como turista perdida na loja ou no mercado e, na hora certa, dispara a língua local fluente. A câmera pega a reação de choque do atendente. Vira quadro por país.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Qual idioma vocês querem ver no próximo? Comenta o país."</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Junta uma skill rara e REAL dela (poliglota) com a reação de estranho da Mari. Vídeo de poliglota surpreendendo nativo é um dos formatos que mais estoura, e a convocação puxa o próximo episódio.</div>
+      </div>
+      <div class="ficard">
+        <span class="ftag">Quadro fixo · Gamificação</span>
+        <h4>A Roleta do CPF Global</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"Se os 3 primeiros dígitos do seu CPF forem X, eu pago sua compra"</div>
+        <div class="frow"><span class="fl">Formato</span>Abordagem na rua, em viagem ou evento, com brasileiros.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Topa participar? Marca um amigo que ia AMAR essa sorte."</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Recompensa real + tensão de quem vai ganhar + marcação de amigo. Ela já provou o formato no quadro do CPF, agora no perfil pessoal.</div>
+      </div>
+    </div>
+
+    <h3 class="blk">Reels pra postar já</h3>
+    <div class="fichas">
+      <div class="ficard">
+        <span class="ftag">Reel · Poliglota + Kaory</span>
+        <h4>Adivinha de onde eu sou</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"Falei 4 idiomas e os gringos não sabem mais de onde eu sou"</div>
+        <div class="frow"><span class="fl">Formato</span>Street interview: ela fala vários idiomas com as pessoas e pergunta de onde acham que ela é.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Chuta nos comentários: de onde você acha que eu sou?"</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>É o formato da Mari de adivinhar a origem, mas turbinado pelo diferencial REAL dela (poliglota + asiática brasileira). O palpite na legenda vira enxurrada de comentário.</div>
+      </div>
+      <div class="ficard">
+        <span class="ftag">Reel · Economia + idioma</span>
+        <h4>Pechinchando em outra língua</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"Tentei pechinchar em japonês e o vendedor não esperava por isso"</div>
+        <div class="frow"><span class="fl">Formato</span>Abordagem real no comércio local, negociando preço na língua do país.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Consegui desconto? Adivinha quanto baixou 👀"</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Economia é o core dela, o idioma é a skill que ninguém mais tem, e a negociação ao vivo cria o atrito (vai rolar desconto ou vexame?) que segura até o fim.</div>
+      </div>
+      <div class="ficard">
+        <span class="ftag">Reel · Choque cultural</span>
+        <h4>O mercado mais maluco que já entrei</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"As coisas MAIS bizarras que achei no mercado do Japão (reagi na frente dos funcionários)"</div>
+        <div class="frow"><span class="fl">Formato</span>Ela percorre o mercado reagindo aos produtos estranhos e perguntando aos funcionários na língua local.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Comprariam ou passariam longe? Comenta o mais bizarro."</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Cruza o choque cultural da Mari com o nicho de mercado da Karol. O público ri do bizarro, salva por curiosidade e ainda vê ela mandando bem no idioma.</div>
+      </div>
+      <div class="ficard">
+        <span class="ftag">Reel · Saga (desafio)</span>
+        <h4>A compra do mês só na língua local</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"Desafio: fazer a compra do mês falando SÓ japonês (parte 1)"</div>
+        <div class="frow"><span class="fl">Formato</span>Saga em partes: ela se vira só na língua local, com os perrengues no caminho.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Aposto que ela trava no caixa. Parte 2 amanhã, me ajudem com as palavras!"</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Saga (volta pro capítulo 2) + desafio (será que consegue?) + idioma + perrengue real. Tudo que prende e faz comentar, no universo de mercado dela.</div>
+      </div>
+      <div class="ficard">
+        <span class="ftag">Reel · Interação</span>
+        <h4>Ensinando gíria pro gringo</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"Ensinei a gíria mais brasileira pro gringo e olha a reação"</div>
+        <div class="frow"><span class="fl">Formato</span>Abordagem na rua: ela ensina uma gíria ou expressão e capta a reação da pessoa tentando repetir.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Que gíria eu ensino no próximo? Solta nos comentários."</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Interação real + orgulho nacional + humor leve. A pergunta na legenda pede sugestão, e sugestão é um dos comentários mais fáceis de gerar.</div>
+      </div>
+      <div class="ficard">
+        <span class="ftag">Reel · Humor (marca a amiga)</span>
+        <h4>Só dar uma olhadinha</h4>
+        <div class="fhook"><span class="fl">Hook na tela</span>"pov: você foi só dar uma olhadinha no mercado e voltou com R$300"</div>
+        <div class="frow"><span class="fl">Formato</span>POV curto, ação contínua, o carrinho lotado no fim.</div>
+        <div class="frow"><span class="fl">Legenda</span>"Marca a amiga que NUNCA sai do mercado só com o que foi buscar 😭"</div>
+        <div class="fwhy"><span class="fl">Por que viraliza</span>Situação que todo mundo vive. O "marca a amiga" empurra o vídeo pra fora da base de seguidores, que é onde a viralização mora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOGO DO BRASIL -->
+
+
+<!-- EFEITO SAGA -->
+<section class="page dark-sec" id="saga">
+  <div class="wrap">
+    <div class="eyebrow dark">O multiplicador</div>
+    <h2 class="sec">Saga: como um Reel vira novela e colhe por dias</h2>
+    <p class="sec-sub">É a alavanca mais subestimada da Mari. Em vez de postar um vídeo que começa e acaba, ela abre uma <b>missão em capítulos</b> e deixa o público viciado no "e aí, o que vai acontecer?". Em vez de um viral, ela cria uma sequência de virais.</p>
+    <div class="stat3">
+      <div class="stat"><div class="v">22M</div><div class="h">views na Saga do Mohamed</div><div class="m">a busca por um torcedor virou conteúdo participativo</div></div>
+      <div class="stat"><div class="v">33,6K</div><div class="h">comentários no episódio</div><div class="m">o público vira investigador e co-autor</div></div>
+      <div class="stat"><div class="v">3 caps</div><div class="h">de retenção por saga</div><div class="m">começo, meio e fim que prendem por dias</div></div>
+    </div>
+
+    <h3 class="blk" style="margin-top:38px">Por que a saga é tão poderosa</h3>
+    <p class="body">O segredo está no algoritmo. Quando alguém <b>comenta no capítulo 1</b>, o Instagram entende que essa pessoa tem interesse e prioriza entregar o capítulo 2 pra ela. Ou seja: cada capítulo já nasce com público garantido, e o efeito se acumula a cada episódio.</p>
+    <p class="body">Some a isso o gatilho do <b>"loop aberto"</b>: o cérebro não gosta de história sem fim. Enquanto a missão não se resolve, o público volta, comenta e marca os amigos pra acompanhar junto. Um post vira três, quatro dias de alcance.</p>
+
+        <h3 class="blk" style="margin-top:34px">5 sagas prontas pra Karol gravar</h3>
+    <p class="body" style="margin-bottom:20px">Cada uma já vem com os 3 capítulos pensados. Clica pra abrir e ver os episódios.</p>
+                <div class="sagas">
+      <div class="sgitem open">
+        <button class="sghead" onclick="toggleSaga(this)"><span class="sgtag">Público · CPF</span><span class="sgname">A Roleta do CPF (paguei a compra dos seguidores)</span><span class="sgchev">+</span></button>
+        <div class="sgbody"><div class="sgeps">
+          <div class="sgep"><span class="sgc">Cap 1 · O gancho</span><p>"Voltou o quadro do CPF! Hoje, se os 3 primeiros dígitos do seu CPF baterem, eu pago a sua compra. Bora ver quem tem sorte 👀"</p></div>
+          <div class="sgep"><span class="sgc">Cap 2 · A virada</span><p>"Olha a reação dessa senhora quando o CPF dela bateu 🥹 e ainda teve plot twist na hora do caixa..."</p></div>
+          <div class="sgep"><span class="sgc">Cap 3 · A resolução</span><p>"No fim do dia, quanto eu paguei de compra dos seguidores? O número assustou. Comenta a cidade que eu levo o quadro na próxima!"</p></div>
+        </div></div>
+      </div>
+      <div class="sgitem">
+        <button class="sghead" onclick="toggleSaga(this)"><span class="sgtag">Bastidores · História</span><span class="sgname">Como eu virei a influencer de supermercado</span><span class="sgchev">+</span></button>
+        <div class="sgbody"><div class="sgeps">
+          <div class="sgep"><span class="sgc">Cap 1 · O gancho</span><p>"Ninguém sabe que tudo começou no Royal. Vou contar como virei a influencer de supermercado. Parte 1: a ideia que todo mundo achou maluca."</p></div>
+          <div class="sgep"><span class="sgc">Cap 2 · A virada</span><p>"O quadro do CPF nasceu quase sem querer e quase não foi ao ar. Os bastidores do vídeo que estourou."</p></div>
+          <div class="sgep"><span class="sgc">Cap 3 · A resolução</span><p>"O que eu aprendi crescendo ali e o que vem agora (tem novidade no fim). Parte final."</p></div>
+        </div></div>
+      </div>
+      <div class="sgitem">
+        <button class="sghead" onclick="toggleSaga(this)"><span class="sgtag">Economia · Comparativo</span><span class="sgname">O mesmo carrinho em 3 mercados diferentes</span><span class="sgchev">+</span></button>
+        <div class="sgbody"><div class="sgeps">
+          <div class="sgep"><span class="sgc">Cap 1 · O gancho</span><p>"Peguei a MESMA lista e fui em 3 mercados diferentes. Qual será o mais barato? Começando pelo mercado 1."</p></div>
+          <div class="sgep"><span class="sgc">Cap 2 · A virada</span><p>"Mercado 2 e a diferença de preço de UM produto me deixou de queixo caído 😳 esperem o mercado 3."</p></div>
+          <div class="sgep"><span class="sgc">Cap 3 · A resolução</span><p>"Resultado final: quanto dá pra economizar só trocando de mercado? O número choca. Comenta o mercado que você compra!"</p></div>
+        </div></div>
+      </div>
+      <div class="sgitem">
+        <button class="sghead" onclick="toggleSaga(this)"><span class="sgtag">Beleza · SkinKarol</span><span class="sgname">Pele de vidro em 7 dias com a minha rotina</span><span class="sgchev">+</span></button>
+        <div class="sgbody"><div class="sgeps">
+          <div class="sgep"><span class="sgc">Cap 1 · O gancho</span><p>"7 dias testando minha rotina completa da SkinKarol. Dia 1: minha pele real, sem filtro nenhum."</p></div>
+          <div class="sgep"><span class="sgc">Cap 2 · A virada</span><p>"Dia 4 e a diferença já tá aparecendo... mas teve um perrengue que quase me fez desistir 😬"</p></div>
+          <div class="sgep"><span class="sgc">Cap 3 · A resolução</span><p>"Antes e depois dos 7 dias, sem retoque. Valeu a pena? Eu mostro tudo e vocês julgam."</p></div>
+        </div></div>
+      </div>
+      <div class="sgitem">
+        <button class="sghead" onclick="toggleSaga(this)"><span class="sgtag">Público · Palpite</span><span class="sgname">Estranhos adivinhando o preço do meu carrinho</span><span class="sgchev">+</span></button>
+        <div class="sgbody"><div class="sgeps">
+          <div class="sgep"><span class="sgc">Cap 1 · O gancho</span><p>"Mostrei meu carrinho lotado pra estranhos no mercado e pedi pra adivinharem o preço. As reações... 😂"</p></div>
+          <div class="sgep"><span class="sgc">Cap 2 · A virada</span><p>"Teve gente que chutou o DOBRO e gente que mandou bem demais. Separei os melhores momentos."</p></div>
+          <div class="sgep"><span class="sgc">Cap 3 · A resolução</span><p>"O preço real do carrinho + quem chegou mais perto leva um prêmio. Chuta o seu nos comentários!"</p></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="oneliner" style="margin-top:30px">
+      <div class="lbl">A conclusão em uma frase</div>
+      <p>A Karol não precisa virar a Mari. Ela precisa importar <b>a engenharia de retenção</b> (saga + abordagem + POV + legenda que convoca) e injetar no DNA dela: supermercado, economia, Ásia e beleza. O ativo dela já é maior; falta a estrutura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLANO DE AÇÃO -->
+<section class="page dark-sec" id="plano">
+  <div class="wrap">
+    <div class="eyebrow dark">Resumo executável</div>
+    <h2 class="sec">Plano de ação · Replicar, Testar, Distribuir, Cortar, Medir</h2>
+    <p class="sec-sub">O que a Karol e o time de social podem tirar desta reunião e colocar em prática já na próxima semana.</p>
+            <div class="act-list">
+      <div class="act-row">
+        <div class="arh"><span class="ai">✅</span><div><div class="at">Replicar</div><div class="asub">o que já funciona e deve continuar</div></div></div>
+        <ul><li>A fórmula do frango: utilidade + humor + áudio certo.</li><li>Provocação leve na legenda ("pra você que nunca nada tá bom").</li><li>A persona Kaory como diferencial visual.</li><li>A mecânica do CPF, agora no perfil pessoal.</li></ul>
+      </div>
+      <div class="act-row">
+        <div class="arh"><span class="ai">🧪</span><div><div class="at">Testar</div><div class="asub">novos formatos pra experimentar</div></div></div>
+        <ul><li>1 saga por semana (missão com começo, meio e fim, em partes).</li><li>1 abordagem real com o público por semana.</li><li>Hooks POV ligando o nicho a um sentimento universal.</li><li>Estética "suja": câmera na mão, bastidor que dá errado.</li></ul>
+      </div>
+      <div class="act-row">
+        <div class="arh"><span class="ai">📣</span><div><div class="at">Distribuir</div><div class="asub">como entregar e espalhar</div></div></div>
+        <ul><li>Legenda sempre termina em pergunta ou convocação.</li><li>Stories puxando a decisão coletiva ("decida meu dia").</li><li>Reentrega via saga: parte 2 sempre anunciada.</li><li>Surfar eventos e datas de alta busca do momento.</li></ul>
+      </div>
+      <div class="act-row">
+        <div class="arh"><span class="ai">✂️</span><div><div class="at">Cortar</div><div class="asub">o que parar de fazer</div></div></div>
+        <ul><li>Dublagem genérica de áudio sozinha no quarto.</li><li>Legenda só descritiva + excesso de hashtag.</li><li>Vídeo "lindo e seguro" sem tensão nem missão.</li><li>Conteúdo posado demais, sem vivência real.</li></ul>
+      </div>
+      <div class="act-row">
+        <div class="arh"><span class="ai">📊</span><div><div class="at">Medir</div><div class="asub">os números que importam</div></div></div>
+        <ul><li>Retenção média e % que assiste até o fim.</li><li>Comentários por view (a saga deve explodir isso).</li><li>Alcance em não-seguidores (o motor da Mari).</li><li>Compartilhamentos (sinal de identificação universal).</li></ul>
+      </div>
+    </div>
+    <div class="oneliner" style="margin-top:24px">
+      <div class="lbl">⚠️ Risco a vigiar</div>
+      <p>O crescimento da Mari é concentrado em poucos picos ligados a grandes eventos. A Karol tem uma vantagem que a Mari não tem: <b>autoridade e cadência de utilidade</b>. Se ela casar a retenção da Mari com a recorrência de valor dela, constrói algo mais sustentável que depender do próximo evento. O objetivo não é um viral isolado, é instalar a máquina.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="logo">keep<b style="color:var(--green)">ads</b><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:1px"></span></div>
+    <p><b>Relatório de Engenharia Reversa · Mari Menezes × Karol Babadeira</b></p>
+    <p>Material preparado para reunião de conteúdo com a Karol e equipe de Marketing e Social Media. Análise de criativos públicos dos perfis @marimenezees_ e @karolbabadeira.</p>
+    <p style="opacity:.6;margin-top:10px">A modelagem dessas referências é o caminho para o próximo viral.</p>
+  </div>
+</footer>
+
+<script>
+// abas Top criativos
+function showReels(which, btn){
+  document.getElementById('reels-mari').style.display = which==='mari'?'grid':'none';
+  document.getElementById('reels-karol').style.display = which==='karol'?'grid':'none';
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+function toggleSaga(btn){btn.parentElement.classList.toggle('open');}
+// ROTEADOR DE PÁGINAS (cada seção é uma página separada)
+function showPage(id){
+  const target=document.getElementById(id);
+  if(!target) return;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.tn-links a').forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+id));
+  const act=document.querySelector('.tn-links a.active');
+  if(act) act.scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'auto'});
+  if(history.replaceState) history.replaceState(null,'','#'+id);
+}
+document.querySelectorAll('.tn-links a').forEach(a=>{
+  a.addEventListener('click',e=>{ e.preventDefault(); showPage(a.getAttribute('href').slice(1)); });
+});
+// abre a página da âncora ao carregar, se houver
+(function(){ const h=location.hash.slice(1); if(h && document.getElementById(h)) showPage(h); })();
+</script>
+</body>
+</html>
